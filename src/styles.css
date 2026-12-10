@@ -1,0 +1,249 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #202b25;
+  background: #f6f7f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  --green: #2e694d;
+  --deep-green: #163d30;
+  --muted: #78827a;
+  --line: #e7e9e3;
+  --paper: #fff;
+  --lime: #d7ed9f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 86% 13%, rgb(216 232 197 / 25%), transparent 29rem),
+    #f6f7f3;
+}
+
+button, input, select { font: inherit; }
+button, a, select { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+
+.app-shell {
+  width: min(100% - 40px, 1120px);
+  margin: 0 auto;
+}
+
+.site-header {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(32 43 37 / 9%);
+}
+
+.brand, .footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--deep-green);
+  font-family: Manrope, sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: white;
+  background: var(--green);
+}
+
+.brand-mark svg {
+  width: 19px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.brand-dot { color: #80a850; }
+.header-note { color: var(--muted); font-size: 12px; }
+
+.hero {
+  min-height: 347px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 48px 6.7%;
+  margin-top: 30px;
+  border-radius: 18px;
+  color: #f5f7ec;
+  background:
+    radial-gradient(ellipse at 83% 116%, rgb(91 139 87 / 35%), transparent 38%),
+    linear-gradient(116deg, #173b2f, #214f3a);
+}
+
+.hero-copy { position: relative; z-index: 1; max-width: 520px; }
+.eyebrow, .section-kicker { font-size: 10px; font-weight: 700; letter-spacing: 1.6px; }
+.eyebrow { color: #c3d5bd; }
+.eyebrow-dot { width: 7px; height: 7px; display: inline-block; margin: 0 7px 1px 0; border-radius: 50%; background: var(--lime); }
+
+.hero h1 {
+  margin: 20px 0 12px;
+  font-family: Manrope, sans-serif;
+  font-size: clamp(44px, 6vw, 68px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -4px;
+}
+
+.hero h1 span { color: var(--lime); }
+.hero-copy > p { max-width: 370px; margin: 0; color: #d1dcd3; font-size: 14px; line-height: 1.7; }
+
+.hero-stamp {
+  width: 139px;
+  height: 139px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  transform: rotate(9deg);
+  border: 1px solid rgb(215 237 159 / 56%);
+  border-radius: 50%;
+  color: var(--lime);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  line-height: 1.9;
+}
+
+.hero-stamp strong { font-family: Manrope, sans-serif; font-size: 21px; letter-spacing: -0.5px; }
+.stamp-arrow { font-size: 13px; }
+.hero-scribble { position: absolute; top: 28px; right: 45%; color: #8eac65; font-size: 20px; }
+
+.feed-section { padding: 58px 0 72px; }
+.feed-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.section-kicker { color: var(--green); }
+.feed-heading h2 { margin: 9px 0 0; font-family: Manrope, sans-serif; font-size: clamp(24px, 4vw, 32px); letter-spacing: -1.4px; }
+.feed-count { padding-bottom: 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+.filters { display: flex; gap: 11px; margin: 25px 0 18px; }
+.search-field, .city-field {
+  height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #e3e7df;
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.search-field { min-width: 0; flex: 1; padding: 0 14px; }
+.city-field { min-width: 175px; padding: 0 12px; }
+.search-field svg, .city-field svg { width: 18px; flex: 0 0 auto; stroke: #7d897f; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.search-field input, .city-field select { width: 100%; min-width: 0; border: 0; outline: 0; color: #2b362f; background: transparent; font-size: 13px; }
+.search-field input::placeholder { color: #a0a9a0; }
+.city-field select { appearance: none; cursor: pointer; }
+.clear-search { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; color: #67746a; background: #f0f3ed; cursor: pointer; font-size: 20px; line-height: 1; }
+.search-field:focus-within, .city-field:focus-within { border-color: #77a47f; box-shadow: 0 0 0 3px rgb(46 105 77 / 9%); }
+
+.job-list { display: grid; gap: 10px; }
+.job-card {
+  min-height: 108px;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 19px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.job-card:hover { transform: translateY(-1px); border-color: #cdd9c9; box-shadow: 0 6px 20px rgb(32 57 39 / 5%); }
+.company-mark { width: 46px; height: 46px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 12px; color: #31583e; background: #eff4e8; font-family: Manrope, sans-serif; font-size: 13px; font-weight: 800; }
+.job-content { min-width: 0; flex: 1; }
+.job-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.company-name { overflow: hidden; margin: 0 0 3px; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.job-heading h2 { overflow: hidden; margin: 0; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -0.35px; text-overflow: ellipsis; white-space: nowrap; }
+.experience-tag { padding: 5px 8px; border-radius: 5px; color: #4a7040; background: #f1f6e8; font-size: 10px; white-space: nowrap; }
+.job-meta { display: flex; align-items: center; gap: 15px; margin-top: 10px; color: #818b82; font-size: 11px; }
+.job-city { display: inline-flex; align-items: center; gap: 4px; }
+.job-city svg { width: 13px; height: 13px; stroke: #78877a; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.posted-date { color: #9aa29a; }
+.apply-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #dfe7df; border-radius: 6px; color: var(--green); font-size: 11px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background 150ms ease, border-color 150ms ease; }
+.apply-link:hover { border-color: #bad0b8; background: #f6f9f3; }
+.apply-link span { font-size: 14px; }
+
+.empty-state { padding: 54px 20px; border: 1px dashed #d7ded4; border-radius: 10px; text-align: center; }
+.empty-icon { width: 42px; height: 42px; display: inline-grid; place-items: center; border-radius: 50%; color: var(--green); background: #e9f0e5; }
+.empty-icon svg { width: 19px; stroke: currentColor; stroke-linecap: round; stroke-width: 1.7; }
+.empty-state h3 { margin: 14px 0 5px; font-family: Manrope, sans-serif; font-size: 17px; }
+.empty-state p { margin: 0; color: var(--muted); font-size: 13px; }
+.empty-state button { margin-top: 15px; padding: 9px 13px; border: 0; border-radius: 6px; color: white; background: var(--green); cursor: pointer; font-size: 12px; font-weight: 600; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+.site-footer { min-height: 77px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid rgb(32 43 37 / 9%); color: var(--muted); font-size: 11px; }
+.footer-brand { color: var(--deep-green); font-size: 18px; }
+.footer-note span { margin-left: 4px; color: var(--green); }
+
+@media (min-width: 900px) {
+  .job-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .job-card { min-width: 0; }
+  .job-heading h2 { font-size: 14px; }
+  .experience-tag { font-size: 9px; }
+  .apply-link { padding: 8px 9px; font-size: 10px; }
+}
+
+@media (max-width: 600px) {
+  .app-shell { width: min(100% - 32px, 500px); }
+  .site-header { height: 68px; }
+  .header-note { font-size: 10px; }
+  .hero { min-height: 324px; align-items: flex-start; padding: 37px 25px; margin-top: 20px; border-radius: 13px; }
+  .hero h1 { margin-top: 18px; font-size: clamp(48px, 13vw, 61px); letter-spacing: -3.5px; }
+  .hero-copy > p { max-width: 265px; font-size: 12px; }
+  .hero-stamp { width: 86px; height: 86px; position: absolute; right: 20px; bottom: 23px; font-size: 7px; line-height: 1.8; }
+  .hero-stamp strong { font-size: 14px; }
+  .hero-scribble { top: 22px; right: 24px; }
+  .feed-section { padding: 44px 0 52px; }
+  .feed-heading h2 { font-size: 25px; }
+  .feed-count { font-size: 10px; }
+  .filters { flex-direction: column; gap: 8px; margin-top: 20px; }
+  .search-field, .city-field { height: 47px; }
+  .city-field { min-width: 0; }
+  .job-list { gap: 9px; }
+  .job-card { min-height: 102px; gap: 11px; padding: 13px 11px; }
+  .company-mark { width: 39px; height: 39px; border-radius: 10px; font-size: 11px; }
+  .job-heading { align-items: flex-start; gap: 6px; }
+  .job-heading h2 { max-width: 190px; font-size: 13px; }
+  .experience-tag { padding: 4px 5px; font-size: 8px; }
+  .job-meta { gap: 8px; margin-top: 8px; font-size: 9px; }
+  .job-city svg { width: 11px; height: 11px; }
+  .apply-link { gap: 4px; padding: 7px 7px; font-size: 9px; }
+  .apply-link span { font-size: 12px; }
+  .site-footer { min-height: 68px; gap: 8px; font-size: 9px; }
+  .footer-brand { font-size: 16px; }
+}
+
+@media (max-width: 370px) {
+  .app-shell { width: calc(100% - 24px); }
+  .job-card { gap: 8px; padding-right: 8px; padding-left: 8px; }
+  .job-heading h2 { max-width: 142px; font-size: 12px; }
+  .experience-tag { font-size: 7px; }
+  .apply-link { padding: 6px; font-size: 8px; }
+  .job-meta { gap: 5px; font-size: 8px; }
+  .posted-date { font-size: 8px; }
+}
