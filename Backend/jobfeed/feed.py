@@ -2,13 +2,17 @@
 import json
 import re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 CITY_ALIASES = {"bangalore": "Bengaluru", "gurgaon": "Gurugram", "delhi": "New Delhi", "navi mumbai": "Mumbai"}
 
 
 def load(path="data/jobs.json"):
-    with open(path) as f:
+    data_path = Path(path)
+    if data_path == Path("data/jobs.json") and not data_path.exists():
+        data_path = Path(__file__).resolve().parents[1] / data_path
+    with data_path.open() as f:
         return json.load(f)
 
 

@@ -184,9 +184,30 @@ a { color: inherit; }
 .job-city { display: inline-flex; align-items: center; gap: 4px; }
 .job-city svg { width: 13px; height: 13px; stroke: #78877a; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 .posted-date { color: #9aa29a; }
-.apply-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #dfe7df; border-radius: 6px; color: var(--green); font-size: 11px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background 150ms ease, border-color 150ms ease; }
+.apply-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #dfe7df; border-radius: 6px; color: var(--green); background: var(--paper); cursor: pointer; font-size: 11px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background 150ms ease, border-color 150ms ease; }
 .apply-link:hover { border-color: #bad0b8; background: #f6f9f3; }
 .apply-link span { font-size: 14px; }
+
+.feed-loading { padding: 45px 16px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); background: var(--paper); font-size: 13px; text-align: center; }
+.job-dialog { width: min(100% - 32px, 480px); max-width: 480px; max-height: min(90dvh, 640px); padding: 0; overflow: auto; border: 1px solid #e6e9e2; border-radius: 14px; color: #202b25; background: #fff; box-shadow: 0 24px 80px rgb(15 32 22 / 24%); }
+.job-dialog::backdrop { background: rgb(18 32 24 / 52%); backdrop-filter: blur(3px); }
+.dialog-content { position: relative; padding: 31px; }
+.dialog-close { width: 34px; height: 34px; position: absolute; top: 17px; right: 17px; display: grid; place-items: center; padding: 0; border: 1px solid #e6eae4; border-radius: 50%; color: #647168; background: #fff; cursor: pointer; font-size: 23px; line-height: 1; }
+.dialog-close:hover { background: #f4f6f1; }
+.dialog-kicker { color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 1.6px; }
+.dialog-content > h2 { max-width: calc(100% - 36px); margin: 12px 0 5px; font-family: Manrope, sans-serif; font-size: clamp(22px, 6vw, 29px); letter-spacing: -1px; line-height: 1.2; }
+.dialog-company { margin: 0; color: var(--muted); font-size: 14px; }
+.dialog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 21px; }
+.dialog-tags > span { display: inline-flex; align-items: center; gap: 5px; padding: 7px 10px; border-radius: 6px; color: #486b48; background: #f0f5e9; font-size: 11px; font-weight: 600; }
+.dialog-tags svg { width: 14px; height: 14px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.dialog-divider { height: 1px; margin: 23px 0 16px; background: var(--line); }
+.job-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 14px; margin: 0; }
+.job-facts dt { margin-bottom: 4px; color: #8a938c; font-size: 10px; }
+.job-facts dd { margin: 0; color: #29372e; font-size: 13px; font-weight: 600; }
+.dialog-note { margin: 22px 0 17px; color: #778178; font-size: 12px; line-height: 1.6; }
+.apply-now-button { min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 7px; color: white; background: var(--green); font-size: 13px; font-weight: 700; text-decoration: none; transition: background 150ms ease; }
+.apply-now-button:hover { background: var(--deep-green); }
+.apply-now-button span { font-size: 16px; }
 
 .empty-state { padding: 54px 20px; border: 1px dashed #d7ded4; border-radius: 10px; text-align: center; }
 .empty-icon { width: 42px; height: 42px; display: inline-grid; place-items: center; border-radius: 50%; color: var(--green); background: #e9f0e5; }
@@ -234,6 +255,8 @@ a { color: inherit; }
   .job-city svg { width: 11px; height: 11px; }
   .apply-link { gap: 4px; padding: 7px 7px; font-size: 9px; }
   .apply-link span { font-size: 12px; }
+  .dialog-content { padding: 25px 21px; }
+  .dialog-close { top: 12px; right: 12px; }
   .site-footer { min-height: 68px; gap: 8px; font-size: 9px; }
   .footer-brand { font-size: 16px; }
 }

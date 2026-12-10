@@ -1,6 +1,5 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import jobs from "../data/jobs.json";
 import "./styles.css";
 
 const CITY_ALIASES = {
@@ -75,7 +74,7 @@ function PinIcon() {
   );
 }
 
-function JobCard({ job }) {
+function JobCard({ job, onView }) {
   const initials = job.company
     .split(/\s+/)
     .slice(0, 2)
@@ -99,18 +98,103 @@ function JobCard({ job }) {
           <span className="posted-date">Posted {formatDate(job.posted_on)}</span>
         </div>
       </div>
-      <a className="apply-link" href={job.url} target="_blank" rel="noreferrer">
+      <button className="apply-link" type="button" onClick={() => onView(job)}>
         View job <span aria-hidden="true">↗</span>
-      </a>
+      </button>
     </article>
+  );
+}
+
+function JobDetailsDialog({ job, onClose }) {
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return undefined;
+    dialog.showModal();
+
+    return () => {
+      if (dialog.open) dialog.close();
+    };
+  }, []);
+
+  return (
+    <dialog
+      className="job-dialog"
+      ref={dialogRef}
+      aria-labelledby="job-dialog-title"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}
+    >
+      <div className="dialog-content">
+        <button className="dialog-close" type="button" onClick={() => dialogRef.current?.close()} aria-label="Close job details">
+          ×
+        </button>
+        <span className="dialog-kicker">JOB DETAILS</span>
+        <h2 id="job-dialog-title">{job.title}</h2>
+        <p className="dialog-company">{job.company}</p>
+        <div className="dialog-tags">
+          <span><PinIcon />{job.city}</span>
+          <span>{job.experience}</span>
+        </div>
+        <div className="dialog-divider" />
+        <dl className="job-facts">
+          <div>
+            <dt>Experience</dt>
+            <dd>{job.experience}</dd>
+          </div>
+          <div>
+            <dt>Location</dt>
+            <dd>{job.city}</dd>
+          </div>
+          <div>
+            <dt>Posted</dt>
+            <dd>{formatDate(job.posted_on)}</dd>
+          </div>
+          <div>
+            <dt>Job reference</dt>
+            <dd>{job.id}</dd>
+          </div>
+        </dl>
+        <p className="dialog-note">Continue to the original listing to read the full description and application requirements.</p>
+        <a className="apply-now-button" href={job.url} target="_blank" rel="noreferrer">
+          Apply now <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </dialog>
   );
 }
 
 function App() {
   const [query, setQuery] = useState("");
   const [city, setCity] = useState("All cities");
+  const [jobs, setJobs] = useState([]);
+  const [feedError, setFeedError] = useState("");
+  const [selectedJob, setSelectedJob] = useState(null);
 
-  const fresherJobs = useMemo(() => getUniqueFresherJobs(jobs), []);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${import.meta.env.BASE_URL}jobs.json`)
+      .then((response) => {
+        if (!response.ok) throw new Error(`Could not load jobs (${response.status}).`);
+        return response.json();
+      })
+      .then((data) => {
+        if (!Array.isArray(data)) throw new Error("The jobs feed has an invalid format.");
+        if (!cancelled) setJobs(data);
+      })
+      .catch((error) => {
+        if (!cancelled) setFeedError(error.message);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const fresherJobs = useMemo(() => getUniqueFresherJobs(jobs), [jobs]);
   const cities = useMemo(
     () => [...new Set(fresherJobs.map((job) => job.city))].sort((a, b) => a.localeCompare(b)),
     [fresherJobs],
@@ -187,9 +271,18 @@ function App() {
             </label>
           </div>
 
-          {visibleJobs.length > 0 ? (
+          {feedError ? (
+            <div className="empty-state" role="alert">
+              <h3>We couldn’t load the job feed</h3>
+              <p>{feedError}</p>
+            </div>
+          ) : jobs.length === 0 ? (
+            <div className="feed-loading" role="status">Loading fresher roles…</div>
+          ) : visibleJobs.length > 0 ? (
             <div className="job-list">
-              {visibleJobs.map((job) => <JobCard key={job.id} job={job} />)}
+              {visibleJobs.map((job) => (
+                <JobCard key={job.id} job={job} onView={setSelectedJob} />
+              ))}
             </div>
           ) : (
             <div className="empty-state">
@@ -209,6 +302,7 @@ function App() {
         <span>Small steps. Big beginnings.</span>
         <span className="footer-note">Made for what’s next <span aria-hidden="true">✳</span></span>
       </footer>
+      {selectedJob && <JobDetailsDialog job={selectedJob} onClose={() => setSelectedJob(null)} />}
     </div>
   );
 }

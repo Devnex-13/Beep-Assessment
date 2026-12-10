@@ -1,19 +1,27 @@
-# job-feed-starter (practice repo for a hiring task)
+# Beep Job Feed
 
-A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into a fresher-only feed.
-Run the tests: `pip install pytest && pytest -q`. See `ISSUE.md` for the task requirements.
+The project is organized into `Backend/` for the Python feed and `Frontend/` for the React app. See `ISSUE.md` for the original task requirements.
 
-Run the backend with `python -m jobfeed.feed`, then query for matching fresher jobs:
-`http://127.0.0.1:8000/jobs?city=Pune&q=analyst`. Both query parameters are optional.
-
-## React frontend
-
-The mobile-first React + JavaScript page reads `data/jobs.json` and includes fresher-only roles, newest-first ordering, a city filter, and role/company search.
+## Backend
 
 ```sh
+cd Backend
+pip install pytest
+python -m pytest -q
+python -m jobfeed.feed
+```
+
+The API is available at `http://127.0.0.1:8000/jobs?city=Pune&q=analyst`. Both query parameters are optional.
+
+## Frontend
+
+```sh
+cd Frontend
 npm install
 npm run dev
 npm run build
 ```
 
-To deploy on Vercel, import this repository and keep the project root set to `.`. Vercel detects Vite; use `npm run build` and `dist` as the output directory.
+The mobile-first React + JavaScript page reads its static feed from `Frontend/public/jobs.json`. This file mirrors `Backend/data/jobs.json` so the Vercel deployment can run independently.
+
+To deploy on Vercel, import this repository and set **Root Directory** to `Frontend`. Use `npm run build` as the build command and `dist` as the output directory.
