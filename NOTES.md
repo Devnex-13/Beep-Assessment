@@ -4,4 +4,4 @@ Added a standard-library HTTP server at `GET /jobs?city=Pune&q=analyst`; no fram
 The three baseline tests failed for the issues above; no tests were edited.
 Kept the existing first-match duplicate policy and did not add URL-based identity or a third-party framework.
 Chose the backend track; the frontend track was not pursued.
-No deployment or public GitHub push has been performed yet.
+Pushed to https://github.com/Devnex-13/Beep-Assessment; deployment was skipped because Vercel authentication was unavailable.
