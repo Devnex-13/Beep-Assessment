@@ -23,5 +23,6 @@ npm run build
 ```
 
 The mobile-first React + JavaScript page reads its static feed from `Frontend/public/jobs.json`. This file mirrors `Backend/data/jobs.json` so the Vercel deployment can run independently.
+Reusable UI components are in `Frontend/src/components/`; job filtering and date helpers are in `Frontend/src/lib/jobs.js`.
 
 To deploy on Vercel, import this repository and set **Root Directory** to `Frontend`. Use `npm run build` as the build command and `dist` as the output directory.
